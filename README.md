@@ -297,7 +297,7 @@ PORT=5001 python app.py
 
 ---
 
-## ⚠️ Limitations
+##  Limitations
 
 - **Scanned PDFs:** Image-only PDFs are not supported directly. OCR processing is required before uploading.
 - **Temporary Storage:** Uploaded documents are stored in memory and are removed when the server restarts.
@@ -308,7 +308,7 @@ PORT=5001 python app.py
 
 ---
 
-## 🔮 Future Enhancements
+##  Future Enhancements
 
 - Add OCR support for scanned PDF documents.
 - Implement permanent document storage using SQLite.
@@ -321,7 +321,7 @@ PORT=5001 python app.py
 
 ---
 
-## 🎯 Project Objective
+##  Project Objective
 
 The main objective of this project is to simplify the learning process by transforming lengthy PDF documents into interactive and easy-to-understand study materials.
 
@@ -329,7 +329,7 @@ It helps students save time, understand complex topics, revise important concept
 
 ---
 
-## 📜 License
+##  License
 
 This project is licensed under the **MIT License**. You are free to use, modify, and distribute the project according to the license terms.
 
