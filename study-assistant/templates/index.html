@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI PDF Study Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>📚 AI PDF Study Assistant</h1>
+  <span class="badge">{{ 'LLM mode' if llm else 'Offline mode' }}</span>
+</header>
+<main>
+  <section id="upload" class="card">
+    <h2>1. Upload a PDF</h2>
+    <input type="file" id="file" accept="application/pdf">
+    <button id="uploadBtn">Analyze</button>
+    <p id="status" class="muted"></p>
+    <div id="meta" hidden></div>
+  </section>
+
+  <section id="workspace" class="card" hidden>
+    <nav>
+      <button class="tab active" data-tab="summary">Summary</button>
+      <button class="tab" data-tab="chat">Ask questions</button>
+      <button class="tab" data-tab="quiz">Quiz</button>
+      <button class="tab" data-tab="cards">Flashcards</button>
+    </nav>
+
+    <div id="summary" class="pane">
+      <select id="len"><option value="short">Short</option><option value="medium" selected>Medium</option><option value="long">Long</option></select>
+      <button id="sumBtn">Summarize</button>
+      <pre id="sumOut"></pre>
+    </div>
+
+    <div id="chat" class="pane" hidden>
+      <div id="log"></div>
+      <div class="row"><input id="q" placeholder="Ask something about the PDF…"><button id="askBtn">Ask</button></div>
+    </div>
+
+    <div id="quiz" class="pane" hidden>
+      <button id="quizBtn">Generate quiz</button>
+      <div id="quizOut"></div>
+    </div>
+
+    <div id="cards" class="pane" hidden>
+      <button id="cardBtn">Generate flashcards</button>
+      <div id="cardOut" class="grid"></div>
+    </div>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
